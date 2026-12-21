@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Mississippi State University Maroon palette */
+  --color-msu-maroon: #5d1725;
+  --color-msu-maroon-dark: #430f1a;
+  --color-msu-maroon-light: #7a2334;
+  --color-msu-maroon-tint: #f8eff1;
+
+  /* IEEE Master Brand Blue palette */
+  --color-ieee-blue: #00629b;
+  --color-ieee-blue-dark: #004975;
+  --color-ieee-blue-light: #007bc2;
+  --color-ieee-blue-tint: #eef6fb;
+
+  /* Surfaces & neutrals */
+  --color-surface: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+
+  /* Accessible high-contrast text tokens */
+  --color-ink: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ieee-blue);
+    outline-offset: 2px;
+  }
+}

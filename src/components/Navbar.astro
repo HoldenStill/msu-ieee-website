@@ -1,0 +1,138 @@
+---
+import placeholderLogo from '../assets/logos/msu-ieee-placeholder.svg';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const navLinks = [
+  { label: 'Home', href: base },
+  { label: 'Officers', href: `${base}#officers` },
+  { label: 'Events', href: `${base}#events` },
+  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Sponsors', href: `${base}#sponsors` },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border-subtle bg-surface-card/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href={base} class="flex items-center gap-3 text-ink hover:opacity-90">
+      <img
+        src={placeholderLogo.src}
+        alt="Mississippi State University IEEE Student Branch placeholder logo"
+        width="40"
+        height="40"
+        class="h-10 w-10 rounded-lg"
+      />
+      <div class="leading-tight">
+        <span class="block text-sm font-bold tracking-tight text-msu-maroon sm:text-base">
+          MSU IEEE
+        </span>
+        <span class="block text-xs font-medium text-ieee-blue">
+          Student Branch
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="rounded-md px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-msu-maroon"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile menu toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-md border border-border p-2 text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+    >
+      <svg
+        id="menu-icon-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile navigation panel -->
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-border-subtle bg-surface-card md:hidden"
+  >
+    <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-ink-secondary transition-colors hover:bg-surface-muted hover:text-msu-maroon"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileMenu || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+</script>

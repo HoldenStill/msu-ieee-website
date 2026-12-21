@@ -1,0 +1,54 @@
+---
+export interface Officer {
+  name: string;
+  role: string;
+  major: string;
+  year: string;
+  email: string;
+  bio: string;
+}
+
+interface Props {
+  officer: Officer;
+}
+
+const { officer } = Astro.props;
+const initials = officer.name
+  .split(' ')
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<article class="flex h-full flex-col rounded-xl border border-border-subtle bg-surface-card p-6 shadow-sm transition-shadow hover:shadow-md">
+  <div class="flex items-start gap-4">
+    <div
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-msu-maroon text-sm font-bold tracking-wide text-white"
+      aria-hidden="true"
+    >
+      {initials}
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-lg font-semibold text-ink">{officer.name}</h3>
+      <p class="text-sm font-medium text-ieee-blue">{officer.role}</p>
+      <p class="mt-0.5 text-sm text-ink-muted">
+        {officer.major} &middot; {officer.year}
+      </p>
+    </div>
+  </div>
+
+  <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-secondary">
+    {officer.bio}
+  </p>
+
+  <div class="mt-5 border-t border-border-subtle pt-4">
+    <a
+      href={`mailto:${officer.email}`}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-msu-maroon underline-offset-4 hover:text-msu-maroon-dark hover:underline"
+    >
+      <span class="sr-only">Email {officer.name} at </span>
+      {officer.email}
+    </a>
+  </div>
+</article>

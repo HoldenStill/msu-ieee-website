@@ -1,0 +1,114 @@
+---
+const currentYear = new Date().getFullYear();
+
+const ieeeLinks = [
+  { label: 'IEEE (ieee.org)', href: 'https://www.ieee.org' },
+  { label: 'IEEE Region 3 (Southeast US)', href: 'https://r3.ieee.org' },
+  { label: 'IEEE Mississippi Section (Placeholder URL)', href: 'https://www.ieee.org/communities/regional-world-map.html' },
+];
+
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com' },
+  { label: 'Discord (Invite Placeholder)', href: 'https://discord.com' },
+];
+---
+
+<footer class="mt-auto border-t-4 border-ieee-blue bg-msu-maroon-dark text-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Branch identity -->
+      <div>
+        <h2 class="text-base font-bold tracking-tight text-white">
+          MSU IEEE Student Branch
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-200">
+          Mississippi State University &middot; Department of Electrical &amp;
+          Computer Engineering. Starter site for the IEEE SoutheastCon Website
+          Competition.
+        </p>
+      </div>
+
+      <!-- Required IEEE affiliation links -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-slate-200 uppercase">
+          IEEE Affiliations
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {ieeeLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-slate-100 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Branch contact / webmaster -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-slate-200 uppercase">
+          Contact
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-100">
+          <li>
+            Branch Email:{' '}
+            <a
+              href="mailto:ieee-branch-placeholder@example.edu"
+              class="underline underline-offset-4 hover:text-white"
+            >
+              ieee-branch-placeholder@example.edu
+            </a>
+          </li>
+          <li>
+            Webmaster:{' '}
+            <a
+              href="mailto:webmaster-placeholder@example.edu"
+              class="underline underline-offset-4 hover:text-white"
+            >
+              webmaster-placeholder@example.edu
+            </a>
+          </li>
+          <li class="text-slate-300">
+            Location: Simrall Hall, Starkville, MS 39762 (Placeholder)
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social links -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wider text-slate-200 uppercase">
+          Connect
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {socialLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-slate-100 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center">
+      <p>
+        &copy; {currentYear} Mississippi State University IEEE Student Branch.
+        Replace placeholder links and emails before competition submission.
+      </p>
+      <p>Built with Astro &amp; Tailwind CSS &middot; Static Hosting Ready</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Jordan Ellis",
+    "role": "Branch Chair (Placeholder)",
+    "major": "Electrical Engineering",
+    "year": "Senior",
+    "email": "chair-placeholder@example.edu",
+    "bio": "Coordinates branch operations, SoutheastCon competition teams, and industry outreach between students and the local IEEE Section."
+  },
+  {
+    "name": "Maya Patel",
+    "role": "Webmaster & Vice Chair (Placeholder)",
+    "major": "Computer Engineering",
+    "year": "Junior",
+    "email": "webmaster-placeholder@example.edu",
+    "bio": "Maintains the branch website, technical workshops, and documentation standards for the annual IEEE SoutheastCon Website Competition."
+  }
+]

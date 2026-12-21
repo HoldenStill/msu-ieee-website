@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OfficerCard, { type Officer } from '../components/OfficerCard.astro';
+import officersData from '../data/officers.json';
+
+const officers: Officer[] = officersData;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout
+  title="MSU IEEE Student Branch | Home"
+  description="Mississippi State University IEEE Student Branch website — officers, events, technical projects, and sponsorship opportunities for the IEEE SoutheastCon Website Competition."
+>
+  <!-- Hero section -->
+  <section class="relative overflow-hidden bg-msu-maroon text-white">
+    <div
+      class="absolute inset-x-0 bottom-0 h-1.5 bg-ieee-blue"
+      aria-hidden="true"
+    ></div>
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <p class="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-slate-100 uppercase">
+        IEEE Region 3 &middot; SoutheastCon Starter
+      </p>
+      <h1 class="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+        Mississippi State University IEEE Student Branch
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-100">
+        Advancing electrical, computer, and software engineering through hands-on
+        hardware projects, technical workshops, industry networking, and IEEE
+        SoutheastCon competitions.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href={`${base}#events`}
+          class="inline-flex items-center rounded-lg bg-ieee-blue px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-ieee-blue-light"
+        >
+          Explore Student Resources
+        </a>
+        <a
+          href={`${base}#sponsors`}
+          class="inline-flex items-center rounded-lg border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+        >
+          Partner &amp; Sponsor Info
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick links for students and sponsors -->
+  <section
+    id="events"
+    aria-labelledby="quick-links-heading"
+    class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8"
+  >
+    <div class="max-w-2xl">
+      <h2 id="quick-links-heading" class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        Get Involved
+      </h2>
+      <p class="mt-2 text-base text-ink-secondary">
+        Replace these starter cards with dedicated pages as your team builds out
+        the full site for competition.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-border-subtle bg-surface-card p-6 shadow-sm">
+        <span class="inline-block rounded-md bg-ieee-blue-tint px-2.5 py-1 text-xs font-semibold text-ieee-blue-dark">
+          For Students
+        </span>
+        <h3 class="mt-4 text-xl font-semibold text-ink">
+          Meetings, Workshops &amp; Membership
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+          Join weekly general body meetings, PCB design and soldering workshops,
+          and SoutheastCon hardware/software design teams.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={`${base}#projects`}
+            class="text-sm font-semibold text-ieee-blue underline-offset-4 hover:underline"
+          >
+            View technical projects &rarr;
+          </a>
+          <a
+            href={`${base}#officers`}
+            class="text-sm font-semibold text-msu-maroon underline-offset-4 hover:underline"
+          >
+            Meet the officers &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div
+        id="sponsors"
+        class="rounded-xl border border-border-subtle bg-surface-card p-6 shadow-sm"
+      >
+        <span class="inline-block rounded-md bg-msu-maroon-tint px-2.5 py-1 text-xs font-semibold text-msu-maroon">
+          For Sponsors &amp; Industry
+        </span>
+        <h3 class="mt-4 text-xl font-semibold text-ink">
+          Support Future Engineers
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+          Connect with MSU engineering students through tech talks, resume
+          reviews, lab sponsorships, and SoutheastCon competition team support.
+        </p>
+        <div class="mt-5">
+          <a
+            href="mailto:ieee-branch-placeholder@example.edu"
+            class="text-sm font-semibold text-msu-maroon underline-offset-4 hover:underline"
+          >
+            Contact our branch leadership &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects placeholder anchor -->
+  <section
+    id="projects"
+    aria-labelledby="projects-heading"
+    class="border-y border-border-subtle bg-surface-muted/70"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 id="projects-heading" class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Projects &amp; Competitions
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-ink-secondary">
+            Showcase robotics, embedded systems, software, and SoutheastCon
+            competition entries here by adding a <code>src/data/projects.json</code>{' '}
+            file following the officers pattern below.
+          </p>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-md border border-border bg-surface-card px-3 py-1.5 text-xs font-medium text-ink-muted">
+          Placeholder section
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Officers preview grid (data-driven reference pattern) -->
+  <section
+    id="officers"
+    aria-labelledby="officers-heading"
+    class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8"
+  >
+    <div class="max-w-2xl">
+      <h2 id="officers-heading" class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        Branch Officers
+      </h2>
+      <p class="mt-2 text-base text-ink-secondary">
+        This grid demonstrates the repository&apos;s data-driven pattern: edit{' '}
+        <code class="rounded bg-surface-muted px-1.5 py-0.5 text-sm text-ink">
+          src/data/officers.json
+        </code>{' '}
+        to add or update officers without modifying layout markup.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {officers.map((officer) => (
+        <OfficerCard officer={officer} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
